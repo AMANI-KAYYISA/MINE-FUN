@@ -61,7 +61,16 @@
   #hostBox{background:#F3E5F5;border:3px solid #AB47BC;border-radius:14px;padding:12px 12px 4px;margin:0 0 12px}
   #hostCodeBig{font-size:54px;font-weight:900;letter-spacing:16px;color:#7B1FA2;line-height:1.15;text-shadow:2px 2px 0 rgba(0,0,0,.12)}
   #netError{background:#FFE1E1;border:2px solid #E53935;color:#8E1414;font-weight:800;font-size:14.5px;border-radius:10px;padding:9px 12px;margin:0 0 12px;line-height:1.45;text-align:left}
-  #roomBanner{position:fixed;top:118px;left:50%;transform:translateX(-50%);background:rgba(74,20,140,.9);color:#fff;font-weight:900;font-size:15px;padding:8px 18px;border-radius:999px;z-index:25;border:2px solid rgba(255,255,255,.65);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:94vw;text-overflow:ellipsis;overflow:hidden}
+  #roomBanner{position:fixed;top:118px;left:50%;transform:translateX(-50%);background:rgba(74,20,140,.92);color:#fff;font-weight:900;font-size:15px;padding:8px 18px;border-radius:999px;z-index:25;border:2px solid rgba(255,255,255,.65);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:94vw;text-overflow:ellipsis;overflow:hidden}
+  #roomBanner b{color:#FFD94D;letter-spacing:3px}
+  /* Panel kod bilik besar + kotak simpanan kekal di skrin mula */
+  #codeCodeBig{font-size:64px;font-weight:900;letter-spacing:18px;color:#7B1FA2;line-height:1.15;text-shadow:2px 2px 0 rgba(0,0,0,.12)}
+  #saveBox{background:#E8F5E9;border:3px solid #66BB6A;border-radius:14px;padding:12px;margin:0 0 12px;text-align:center}
+  #saveBox p{margin:4px 0 10px;font-size:13.5px;font-weight:700;color:#2c4a2c;line-height:1.5}
+  #btnResume{background:linear-gradient(180deg,#66BB6A,#388E3C);border-bottom-color:#1B5E20;margin-bottom:8px}
+  #btnWipe{background:linear-gradient(180deg,#EF9A9A,#C62828);color:#fff;border:0;border-bottom:4px solid #7F0000;border-radius:12px;font-size:14px;font-weight:900;padding:11px 14px;width:100%;min-height:48px;cursor:pointer;text-shadow:1px 1px 2px rgba(0,0,0,.3)}
+  #btnWipe.arm{background:linear-gradient(180deg,#C62828,#7F0000);border-bottom-color:#4a0000}
+  #nameWarn{background:#FFF3E0;border:2px solid #EF6C00;color:#7a3c00;font-weight:800;font-size:14px;border-radius:10px;padding:9px 12px;margin:0 0 12px;line-height:1.45;text-align:left}
   @media (max-width:640px){ #minimapWrap{top:158px;right:8px} #minimap{width:104px;height:104px} #racePanel{display:none} }
   /* Overlay sambung main selepas ESC (pointer lock terlepas) */
   #resumeOverlay{position:fixed;inset:0;background:rgba(10,20,30,.72);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px;cursor:pointer}
@@ -123,6 +132,7 @@
   <div>
     <div id="btnRow">
       <button class="miniBtn" id="btnMusic">🎵 Muzik: ON</button>
+      <button class="miniBtn" id="btnCode">📋 KOD</button>
       <button class="miniBtn" id="btnPlaces">📍 TEMPAT</button>
       <button class="miniBtn" id="btnPeople">👥 ORANG</button>
       <button class="miniBtn" id="btnHelp">❓ Bantuan</button>
@@ -166,8 +176,17 @@
     <div class="logo">MINE <span>FUN</span></div>
     <p class="tagline">🌍 Game Blok 3D — Dunia LUAS 141×141 • 🏁 BERLAWAN MEMBANGUNKAN KAWASAN!</p>
     <div class="blockRow"><i style="background:#58B23E"></i><i style="background:#8A5A2B"></i><i style="background:#9AA0A6"></i><i style="background:#C0392B"></i><i style="background:#E8D189"></i><i style="background:#BFEFFF"></i><i style="background:#3E9B2F"></i><i style="background:#35A6E8"></i></div>
-    <p class="codeHint" style="font-size:14.5px">🔗 <b>Share link ini kepada rakan</b> — untuk main sama-sama dalam dunia yang sama, guna mod <b>BUAT BILIK / SERTAI RAKAN</b> di bawah!</p>
+    <p class="codeHint" style="font-size:14.5px">🔗 <b>Share link ini kepada rakan</b> — untuk main sama-sama dalam dunia yang sama, guna mod <b>BUAT BILIK / SERTAI RAKAN</b> di bawah! Bilik sokong sehingga <b>10 orang rakan</b> (11 pemain termasuk hos).</p>
+    <div id="saveBox" class="hidden">
+      <p style="font-size:16px;font-weight:900;color:#2E7D32;margin-bottom:2px">💾 SIMPANAN KAMU ADA DALAM DEVICE INI!</p>
+      <p id="saveInfo">Binaan, sumber, mata &amp; kedudukan terakhir kamu disimpan dalam device ini dan <b>tidak hilang</b> bila game ditutup. Tekan SAMBUNG MAIN untuk teruskan dengan <b>nama yang sama</b>.</p>
+      <button class="bigBtn" id="btnResume" type="button">▶ &nbsp;SAMBUNG MAIN — BINAAN KAMU KEMBALI!</button>
+      <button id="btnWipe" type="button">🗑️ Main Baharu / Padam Simpanan</button>
+      <p style="font-size:11.5px;font-weight:600;color:#5a705a;margin:8px 0 0">Simpanan kekal pada pelayar &amp; peranti yang sama sahaja — jika cache/data pelayar dipadam, simpanan akan hilang. Itu had simpanan dalam device (localStorage).</p>
+    </div>
+    <div id="nameWarn" class="hidden"></div>
     <input id="nameInput" type="text" maxlength="14" placeholder="Tulis NAMA kamu di sini…" autocomplete="off"/>
+    <p class="codeHint" style="margin:-4px 0 10px">🪪 <b>Nama = identiti kamu.</b> Untuk join semula &amp; sambung binaan, <b>guna NAMA YANG SAMA</b> setiap kali — hos kenal kamu melalui nama itu.</p>
     <p class="codeHint" style="margin-bottom:6px">👕 <b>Pilih MASYARAKAT kamu</b> — warna pakaian masyarakat kamu:</p>
     <div class="socRow">
       <button type="button" class="socBtn sel" id="socRed">🔴 MASYARAKAT MERAH<small>Tapak di BARAT — sebelah Kampung</small></button>
@@ -193,7 +212,7 @@
     <div id="codeError" class="hidden">✍️ Tulis NAMA kamu dulu untuk masuk!</div>
     <button class="bigBtn" id="btnStart">▶️ &nbsp;MASUK MAIN — TERUS MASUK!</button>
     <p class="codeHint" style="margin-top:10px">🏗️ <b>Tugas kamu:</b> kumpul sumber dengan pekerjaan masyarakat — ⛏️ <b>PERLOMBONGAN</b> bijih di Gunung Utara, 🪓 <b>PEMBALAKAN</b> kayu di hutan, 🏹 <b>MEMBURU</b> haiwan di hutan — untuk naikkan <b>Mata Bina</b> &amp; bangunkan kawasan masyarakat kamu. Berlawan dengan masyarakat lawan: siapa capai <b>100 Mata Bina</b> dahulu MENANG! 🗺️ Peta kecil di atas tunjuk kedudukan rakan kamu.</p>
-    <div class="honestNote">🌐 <b>Mod online:</b> hos mesti kekal buka game; rakan buka link yang sama, pilih <b>SERTAI RAKAN</b> dan masukkan kod bilik hos. Sambungan dibuat terus antara telefon melalui internet (PeerJS/WebRTC) — kamu akan nampak watak rakan sebenar bergerak dalam dunia ini, dengan label <b>● ONLINE</b> dan kedudukannya pada peta kecil. Jika sambungan gagal, kamu masih boleh terus <b>Main Solo</b>.</div>
+    <div class="honestNote">🌐 <b>Mod online (sehingga 10 rakan + hos = 11 pemain):</b> hos mesti kekal buka game; rakan buka link yang sama, pilih <b>SERTAI RAKAN</b> dan masukkan kod bilik hos. Semasa bermain, <b>KOD BILIK sentiasa nampak pada banner di atas skrin</b> dan pada butang <b>📋 KOD</b> — jemput rakan bila-bila masa tanpa keluar game. Sambungan dibuat terus antara telefon melalui internet (PeerJS/WebRTC) — kamu akan nampak watak rakan sebenar bergerak dalam dunia ini, dengan label <b>● ONLINE</b> dan kedudukannya pada peta kecil. Jika bilik sudah ada 10 rakan, tetamu baharu akan terima mesej <b>“Bilik penuh (10 rakan)”</b>. Jika sambungan gagal, kamu masih boleh terus <b>Main Solo</b>.<br>💾 <b>Simpanan kekal:</b> apa yang kamu bina disimpan automatik dalam device kamu sendiri (localStorage) dan kembali bila kamu buka semula game ini pada pelayar &amp; peranti yang sama dengan <b>nama yang sama</b>.</div>
     <div class="controlsBox">
       <b>🖥️ Komputer:</b> Klik skrin untuk kunci tetikus • <b>WASD</b> gerak • <b>Mouse</b> pusing kamera 360° (jika tetikus tidak dikunci: tahan &amp; <b>seret tetikus</b> di skrin, atau guna kekunci <b>anak panah ← → ↑ ↓</b> — dua-dua sentiasa berfungsi) • <b>Space</b> lompat • <b>Klik Kiri / Q</b> pecah blok • <b>Klik Kanan / E</b> letak blok • <b>1–9</b> pilih blok (semasa tetikus dikunci, guna kekunci 1–9 — kursor tidak boleh klik hotbar) • <b>Shift</b> lari laju • Jika tekan <b>ESC</b>, klik skrin besar &ldquo;Sambung Main&rdquo; untuk kunci tetikus semula<br>
       <b>📱 Telefon:</b> Joystick kiri untuk gerak • Leret jari di skrin untuk pusing kamera • Butang <b>LOMPAT / LETAK / PECAH</b> di kanan — tekan terus berfungsi serta-merta, semua boleh ditekan SERENTAK dengan jari berasingan! • Tahan butang <b>🏃 LARI</b> untuk berlari pantas merentas padang luas • Tap slot hotbar untuk tukar blok.<br>
@@ -216,10 +235,23 @@
 <!-- MENU ORANG (pergi berjumpa) -->
 <div class="overlay hidden" id="peopleMenu" style="z-index:91">
   <div class="card">
-    <div class="logo" style="font-size:32px">👥 ORANG 1 – 6</div>
+    <div class="logo" style="font-size:32px">👥 ORANG &amp; RAKAN ONLINE</div>
     <p class="tagline">Semua orang ada dalam dunia ini! Tekan nama seseorang — kamu terus pergi berjumpa dia di tempatnya.</p>
     <div class="placeGrid" id="peopleGrid"></div>
     <button class="placeClose" id="btnPeopleClose" type="button">✖️ TUTUP — Sambung Main Di Sini</button>
+  </div>
+</div>
+
+<!-- PANEL KOD BILIK (jemput rakan di tengah permainan) -->
+<div class="overlay hidden" id="codePanel" style="z-index:92">
+  <div class="card">
+    <div class="logo" style="font-size:32px">📋 KOD BILIK</div>
+    <p class="tagline" id="codePanelSub">Kod untuk rakan join game kamu:</p>
+    <div id="codeCodeBig">----</div>
+    <p class="codeHint" style="font-size:15px;margin:8px 0 6px">📣 <b>Beri kod ini kepada rakan — rakan pilih SERTAI RAKAN dan masukkan kod ini</b> (rakan juga perlukan link game ini, dan mesti guna <b>nama yang sama</b> setiap kali join supaya hos kenal &amp; sambungkan dia semula).</p>
+    <p class="codeHint" id="codePanelCount" style="font-size:14px">👥 Pemain dalam bilik: 1/11</p>
+    <p class="codeHint" id="codePanelSolo" style="font-size:13.5px">Kamu mesti kekal buka game ini sebagai hos — kalau hos keluar, bilik tamat.</p>
+    <button class="placeClose" id="btnCodeClose" type="button">✖️ TUTUP — Sambung Main</button>
   </div>
 </div>
 
@@ -968,9 +1000,10 @@ function huntNearest(){
   SFX.coin(); updateHUD();
 }
 function addMata(n,msg){
-  if(raceWon) { mataBina+=n; updateRaceHUD(); return; }
+  scheduleSave();
+  if(raceWon) { mataBina+=n; updateRaceHUD(); scheduleSave(); return; }
   mataBina+=n;
-  if(netActive()){ if(msg) toast(msg); updateRaceHUD(); return; } /* online: tahap & menang ikut JUMLAH masyarakat */
+  if(netActive()){ if(msg) toast(msg); updateRaceHUD(); scheduleSave(); return; } /* online: tahap & menang ikut JUMLAH masyarakat */
   var nl=levelFor(mataBina);
   if(nl>myLevel){ myLevel=nl; buildLevelStructure(mySociety,nl); }
   if(msg) toast(msg);
@@ -1172,7 +1205,7 @@ document.addEventListener('contextmenu',function(e){ e.preventDefault(); });
 
 var locked=false, lockDismissed=false;
 function updateResumeOverlay(){
-  var show = started && !isTouch && !locked && !lockDismissed && !won && $('winScreen').classList.contains('hidden') && $('buildWinScreen').classList.contains('hidden') && $('startScreen').classList.contains('hidden') && $('placeMenu').classList.contains('hidden') && $('peopleMenu').classList.contains('hidden');
+  var show = started && !isTouch && !locked && !lockDismissed && !won && $('winScreen').classList.contains('hidden') && $('buildWinScreen').classList.contains('hidden') && $('startScreen').classList.contains('hidden') && $('placeMenu').classList.contains('hidden') && $('peopleMenu').classList.contains('hidden') && $('codePanel').classList.contains('hidden');
   $('resumeOverlay').classList.toggle('hidden', !show);
 }
 function requestLock(){
@@ -1370,6 +1403,7 @@ function doBreak(){
     var top=farTop(info.x,info.z);
     if(top<=0){ toast('🪨 Lapisan asas tidak boleh dipecahkan lagi!'); return; }
     farDig.set(info.x+','+info.z, top-1);
+    saveRecordDig(info.x,info.z,top-1);
     rebuildChunk(Math.floor(info.x/16),Math.floor(info.z/16));
     if(netActive()) netSend({t:'block',a:'dig',x:info.x,z:info.z,top:top-1});
     broken++; score+=2;
@@ -1384,6 +1418,7 @@ function doBreak(){
   if(u.special==='gold'||u.special==='check'){ toast('✨ Blok khas tidak boleh dipecahkan!'); return; }
   if(u.special==='red'||u.special==='blue'){ toast('🚩 Blok warna masyarakat tidak boleh dipecahkan!'); return; }
   var wasOre=(u.special==='ore'||u.special==='coal'), wasLog=(u.type===2);
+  saveRecordBreak(u.x,u.y,u.z);
   removeBlock(u.x,u.y,u.z);
   if(netActive()) netSend({t:'block',a:'break',x:u.x,y:u.y,z:u.z});
   broken++; score+=2;
@@ -1403,6 +1438,7 @@ function doPlace(){
   var p=player.pos;
   if(tx+0.5>p.x-player.w&&tx-0.5<p.x+player.w&&tz+0.5>p.z-player.w&&tz-0.5<p.z+player.w&&ty+0.5>p.y&&ty-0.5<p.y+player.h){ toast('🚶 Terlalu dekat — undur sedikit untuk letak blok di situ!'); return; }
   addBlock(tx,ty,tz,selected);
+  saveRecordPlace(tx,ty,tz,selected);
   if(netActive()) netSend({t:'block',a:'place',x:tx,y:ty,z:tz,type:selected});
   placed++; score+=1; SFX.place(); updateHUD();
   var bt2=BLOCK_TYPES[selected]; spawnParticles(new THREE.Vector3(tx,ty,tz), bt2?bt2.color:'#ffffff', 5);
@@ -1443,6 +1479,150 @@ farBuilt=false; buildBases(); buildOresAndLogs(); farBuilt=true;
 [[-2,0],[-1,0],[1,1],[2,1],[2,0],[1,0],[-1,-4],[-1,-3],[-3,1],[-3,0],[-2,-4]].forEach(function(cc){ rebuildChunk(cc[0],cc[1]); });
 buildAnimals();
 
+/* ================= SIMPANAN KEKAL DALAM DEVICE (localStorage) =================
+   Game kekal dalam device masing-masing: setiap blok DILETAK / DIPECAH direkod
+   sebagai DELTA dari dunia asal, bersama sumber, Mata Bina, tahap, syiling,
+   kedudukan terakhir, nama & masyarakat. Simpanan ditulis ke localStorage
+   (kunci 'minefun-save-v1') setiap perubahan (debounce) + berkala + sebelum tutup.
+   Bila game dibuka semula pada pelayar & peranti SAMA, delta ini dikenakan semula
+   ke atas dunia yang dijana segar — binaan pemain TIDAK hilang.
+   Had jujur: simpanan hidup pada pelayar/peranti yang sama sahaja; jika cache/data
+   pelayar dipadam, simpanan hilang (had localStorage). */
+var SAVE_KEY='minefun-save-v1';
+var deltaPlaced={}, deltaRemoved={}, deltaDig={};
+var SAVE_CACHE=null, saveApplied=false, saveRestoring=false, resumePos=null, saveTimer=null, saveTick=0, saveOwnerKey=null;
+function normName(n){ return (n||'').trim().toLowerCase().replace(/\s+/g,' '); }
+function saveRecordPlace(x,y,z,type){
+  var k=key(x,y,z);
+  deltaPlaced[k]=type; delete deltaRemoved[k];
+  scheduleSave();
+}
+function saveRecordBreak(x,y,z){
+  var k=key(x,y,z);
+  if(Object.prototype.hasOwnProperty.call(deltaPlaced,k)) delete deltaPlaced[k];
+  else deltaRemoved[k]=1;
+  scheduleSave();
+}
+function saveRecordDig(x,z,top){
+  deltaDig[x+','+z]=top;
+  scheduleSave();
+}
+function saveRead(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY);
+    if(!raw) return null;
+    var d=JSON.parse(raw);
+    if(!d||!d.nameKey) return null;
+    return d;
+  }catch(e){ return null; }
+}
+function saveCollect(){
+  var taken=[];
+  coins.forEach(function(c,i){ if(c.userData.taken) taken.push(i); });
+  var reg=null;
+  try{ if(typeof net!=='undefined'&&net&&net.registry&&Object.keys(net.registry).length) reg=net.registry; }catch(e){}
+  if(!reg&&SAVE_CACHE&&SAVE_CACHE.registry) reg=SAVE_CACHE.registry;
+  return {
+    v:1, name:myName, nameKey:normName(myName), society:mySociety,
+    mata:mataBina, myLevel:myLevel, oppMata:oppMata, oppLevel:oppLevel,
+    resKayu:resKayu, resBijih:resBijih, resDaging:resDaging,
+    score:score, broken:broken, placedN:placed,
+    coinCount:coinCount, coinsTaken:taken,
+    pos:{x:+player.pos.x.toFixed(2), y:+player.pos.y.toFixed(2), z:+player.pos.z.toFixed(2), yaw:+player.yaw.toFixed(3), pitch:+player.pitch.toFixed(3)},
+    placed:deltaPlaced, removed:Object.keys(deltaRemoved), digs:deltaDig,
+    registry:reg, updatedAt:Date.now()
+  };
+}
+function saveNow(){
+  if(saveRestoring) return;
+  if(!myName) return;
+  /* Jangan timpa simpanan nama LAIN pada device yang sama — binaan pemilik nama asal mesti kekal selamat */
+  if(saveOwnerKey&&normName(myName)!==saveOwnerKey) return;
+  try{
+    var d=saveCollect();
+    localStorage.setItem(SAVE_KEY, JSON.stringify(d));
+    SAVE_CACHE=d;
+    if(!saveOwnerKey) saveOwnerKey=d.nameKey;
+  }catch(e){ /* storan penuh / mod privasi — game terus berjalan tanpa simpanan */ }
+}
+function scheduleSave(){
+  if(saveRestoring||!myName) return;
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer=setTimeout(saveNow, 700);
+}
+function applySaveData(d){
+  if(!d||saveApplied) return;
+  saveApplied=true; saveRestoring=true;
+  deltaPlaced=d.placed||{}; deltaRemoved={}; deltaDig=d.digs||{};
+  (d.removed||[]).forEach(function(k){ deltaRemoved[k]=1; });
+  resKayu=d.resKayu||0; resBijih=d.resBijih||0; resDaging=d.resDaging||0;
+  mataBina=d.mata||0; score=d.score||0; broken=d.broken||0; placed=d.placedN||0;
+  coinCount=d.coinCount||0;
+  myLevel=levelFor(mataBina);
+  oppMata=d.oppMata||0; oppLevel=levelFor(oppMata);
+  /* Bina semula struktur tahap (pondok/rumah/menara kawasan) untuk kedua-dua masyarakat */
+  var lv;
+  for(lv=2;lv<=myLevel;lv++) buildLevelStructure(mySociety,lv);
+  var os=oppSociety();
+  for(lv=2;lv<=oppLevel;lv++) buildLevelStructure(os,lv);
+  baseBuilt[mySociety]=myLevel; baseBuilt[os]=oppLevel;
+  /* Delta dunia: gali tanah jauh dahulu, kemudian buang blok asal, akhir sekali letak blok pemain */
+  var dk, parts;
+  for(dk in deltaDig){ farDig.set(dk, deltaDig[dk]); parts=dk.split(','); rebuildChunk(Math.floor(+parts[0]/16),Math.floor(+parts[1]/16)); }
+  for(dk in deltaRemoved){ parts=dk.split(','); removeBlock(+parts[0],+parts[1],+parts[2],true); }
+  for(dk in deltaPlaced){ parts=dk.split(','); if(!getBlock(+parts[0],+parts[1],+parts[2])) addBlock(+parts[0],+parts[1],+parts[2],deltaPlaced[dk]); }
+  /* Syiling yang sudah dikutip kekal dikutip */
+  (d.coinsTaken||[]).forEach(function(i){ var c=coins[i]; if(c&&!c.userData.taken){ c.userData.taken=true; scene.remove(c); } });
+  if(d.pos) resumePos={x:d.pos.x,y:d.pos.y,z:d.pos.z,yaw:d.pos.yaw||0,pitch:(typeof d.pos.pitch==='number'?d.pos.pitch:-0.05)};
+  saveRestoring=false;
+  updateHUD();
+}
+/* Baca simpanan sedia ada semasa skrin mula — papar kotak SAMBUNG MAIN jika ada */
+SAVE_CACHE=saveRead();
+if(SAVE_CACHE) saveOwnerKey=SAVE_CACHE.nameKey;
+if(SAVE_CACHE){
+  var sv=SAVE_CACHE;
+  $('saveInfo').innerHTML='Simpanan atas nama <b>'+sv.name+'</b> — Masyarakat <b>'+sv.society+'</b> • 🏗️ Mata Bina <b>'+(sv.mata||0)+'</b> • 🧱 <b>'+Object.keys(sv.placed||{}).length+'</b> blok dibina. Binaan kamu <b>tidak hilang</b> — tekan SAMBUNG MAIN untuk teruskan dengan <b>nama yang sama</b>.';
+  $('saveBox').classList.remove('hidden');
+  $('nameInput').value=sv.name||'';
+  mySociety=(sv.society==='BIRU')?'BIRU':'MERAH';
+  $('socRed').classList.toggle('sel',mySociety==='MERAH');
+  $('socBlue').classList.toggle('sel',mySociety==='BIRU');
+}
+$('nameInput').addEventListener('input',function(){
+  var w=$('nameWarn');
+  if(SAVE_CACHE&&normName(this.value)&&normName(this.value)!==SAVE_CACHE.nameKey){
+    w.textContent='⚠️ Nama berbeza daripada simpanan — binaan lama atas nama '+SAVE_CACHE.name+'; guna nama yang sama untuk sambung.';
+    w.classList.remove('hidden');
+  } else w.classList.add('hidden');
+});
+$('btnResume').addEventListener('click',function(){
+  if(!SAVE_CACHE) return;
+  myName=SAVE_CACHE.name; mySociety=(SAVE_CACHE.society==='BIRU')?'BIRU':'MERAH';
+  myNum=0; net.mode='solo'; setStartMode('solo');
+  applySaveData(SAVE_CACHE);
+  enterGame();
+  toast('💾 Selamat kembali, '+myName+'! Binaan, sumber & kedudukan terakhir kamu sudah dipulihkan dari device ini.');
+});
+var wipeArmed=false, wipeTimer=null;
+$('btnWipe').addEventListener('click',function(){
+  var b=this;
+  if(!wipeArmed){
+    wipeArmed=true; b.classList.add('arm');
+    b.textContent='⚠️ PASTI PADAM? Semua binaan dalam simpanan akan HILANG — tekan sekali lagi untuk padam';
+    wipeTimer=setTimeout(function(){ wipeArmed=false; b.classList.remove('arm'); b.textContent='🗑️ Main Baharu / Padam Simpanan'; },4000);
+    return;
+  }
+  clearTimeout(wipeTimer); wipeArmed=false;
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  SAVE_CACHE=null; saveApplied=false; saveOwnerKey=null;
+  deltaPlaced={}; deltaRemoved={}; deltaDig={};
+  $('saveBox').classList.add('hidden');
+  b.classList.remove('arm'); b.textContent='🗑️ Main Baharu / Padam Simpanan';
+  toast('🗑️ Simpanan dipadam. Tekan MASUK MAIN untuk mula baharu dari kosong.');
+});
+window.addEventListener('beforeunload',function(){ saveNow(); });
+
 /* ================= MULA / MENANG ================= */
 /* Pilih masyarakat di skrin mula */
 $('socRed').addEventListener('click',function(){ mySociety='MERAH'; $('socRed').classList.add('sel'); $('socBlue').classList.remove('sel'); SFX.pop(); });
@@ -1450,10 +1630,17 @@ $('socBlue').addEventListener('click',function(){ mySociety='BIRU'; $('socBlue')
 function enterGame(){
   var S=SOC[mySociety];
   $('hudName').textContent=(mySociety==='MERAH'?'🔴':'🔵')+' '+mySociety+' — '+myName;
-  // Bermula di TAPAK masyarakat sendiri (pintu tapak, atas tanah rata paras 2)
-  var gateX = mySociety==='MERAH' ? S.cx+3 : S.cx-3;
-  player.pos.set(gateX, 3.01, S.cz); player.vel.set(0,0,0);
-  player.yaw = mySociety==='MERAH' ? -Math.PI/2 : Math.PI/2; player.pitch=-0.05;
+  if(resumePos){
+    // SAMBUNG MAIN: kembali ke kedudukan terakhir yang disimpan dalam device
+    player.pos.set(resumePos.x, resumePos.y, resumePos.z); player.vel.set(0,0,0);
+    player.yaw=resumePos.yaw||0; player.pitch=(typeof resumePos.pitch==='number')?resumePos.pitch:-0.05;
+    resumePos=null;
+  } else {
+    // Bermula di TAPAK masyarakat sendiri (pintu tapak, atas tanah rata paras 2)
+    var gateX = mySociety==='MERAH' ? S.cx+3 : S.cx-3;
+    player.pos.set(gateX, 3.01, S.cz); player.vel.set(0,0,0);
+    player.yaw = mySociety==='MERAH' ? -Math.PI/2 : Math.PI/2; player.pitch=-0.05;
+  }
   respawnPoint.copy(player.pos);
   if(net.mode==='solo') spawnNPCs(); /* online: NPC simulasi diganti pemain sebenar */
   $('startScreen').classList.add('hidden');
@@ -1463,14 +1650,13 @@ function enterGame(){
   audio(); startMusic();
   if(netActive()){
     netUpdateOnlineHUD();
-    var rb=$('roomBanner');
-    rb.textContent = net.mode==='host' ? ('🏠 KOD BILIK: '+net.code+' — beri kod ini + link game ini kepada rakan!') : ('🏠 Bilik '+net.code+' — kamu bermain ONLINE dengan rakan sebenar!');
-    rb.classList.remove('hidden');
+    updateRoomBanner();
     if(net.mode==='host') netHostBroadcastTotals(true);
     toast('🌐 Selamat datang, '+myName+'! Kamu ONLINE sebagai '+(net.mode==='host'?'HOS bilik '+net.code:'tetamu bilik '+net.code)+', Masyarakat '+mySociety+'. Nampak watak rakan ● ONLINE dalam dunia & pada peta kecil!');
   } else {
     toast('🎮 Selamat datang, '+myName+'! Kamu Masyarakat '+mySociety+' — ini tapak kawasan kamu. Kumpul Kayu 🪵, Bijih ⛏️ & Daging 🍖 untuk bina kawasan & kalahkan masyarakat '+oppSociety()+'!');
   }
+  scheduleSave();
   if(!isTouch) requestLock();
 }
 /* Pilih mod main di skrin mula: SOLO / BUAT BILIK (HOS) / SERTAI RAKAN */
@@ -1498,6 +1684,21 @@ $('btnStart').addEventListener('click',function(){
   }
   err.classList.add('hidden'); netHideError();
   myNum=0; myName=nm;
+  /* IDENTITI NAMA & SIMPANAN: nama sama = orang sama — pulihkan binaan dari device.
+     Nama berbeza = amaran jelas, binaan lama TIDAK disentuh dalam sesi ini. */
+  if(SAVE_CACHE){
+    if(normName(nm)===SAVE_CACHE.nameKey){
+      mySociety=(SAVE_CACHE.society==='BIRU')?'BIRU':'MERAH';
+      $('socRed').classList.toggle('sel',mySociety==='MERAH');
+      $('socBlue').classList.toggle('sel',mySociety==='BIRU');
+      applySaveData(SAVE_CACHE);
+      if(startMode!=='solo') resumePos=null; /* online: mula di tapak, bukan kedudukan solo lama */
+    } else {
+      var w=$('nameWarn');
+      w.textContent='⚠️ Nama berbeza daripada simpanan — binaan lama atas nama '+SAVE_CACHE.name+'; guna nama yang sama untuk sambung.';
+      w.classList.remove('hidden');
+    }
+  }
   var btn=this;
   if(startMode==='solo'){ net.mode='solo'; enterGame(); return; }
   if(startMode==='host'){
@@ -1774,13 +1975,16 @@ function updateNPCs(dt){
    Semua kod rangkaian dilindungi guard: jika CDN PeerJS gagal dimuat atau broker
    tidak dapat dicapai, game SOLO langsung tidak terjejas. */
 var NET_PREFIX='minefun-anis-';
+var MAX_GUESTS=10; /* sehingga 10 orang rakan + hos = 11 pemain dalam satu bilik */
 var net={ mode:'solo', peer:null, code:'', conns:{}, hostConn:null, remotes:{}, sendT:0,
-          totals:{MERAH:0,BIRU:0}, totalsKnown:false, levels:{MERAH:1,BIRU:1}, _totKey:'' };
+          totals:{MERAH:0,BIRU:0}, totalsKnown:false, levels:{MERAH:1,BIRU:1}, _totKey:'',
+          registry:{}, fullMsg:'' };
 var startMode='solo', netHostGone=false;
 function netActive(){ return net.mode==='host'||net.mode==='guest'; }
 function netPeerOK(){ return typeof Peer!=='undefined'; }
 function netRemoteCount(){ var n=0; for(var k in net.remotes) n++; return n; }
-function netMyState(){ return {t:'state',name:myName,soc:mySociety,x:+player.pos.x.toFixed(2),y:+player.pos.y.toFixed(2),z:+player.pos.z.toFixed(2),yaw:+player.yaw.toFixed(3),mata:mataBina}; }
+function netTotalPlayers(){ return 1+netRemoteCount(); }
+function netMyState(){ return {t:'state',name:myName,nameKey:normName(myName),soc:mySociety,x:+player.pos.x.toFixed(2),y:+player.pos.y.toFixed(2),z:+player.pos.z.toFixed(2),yaw:+player.yaw.toFixed(3),mata:mataBina}; }
 function netBroadcast(msg,exceptId){
   for(var pid in net.conns){ if(pid===exceptId) continue; var c=net.conns[pid]; if(c&&c.open){ try{ c.send(msg); }catch(e){} } }
 }
@@ -1790,9 +1994,21 @@ function netSend(msg){
 }
 function netUpdateOnlineHUD(){
   var el=$('hudOnline'); if(!el) return;
-  if(net.mode==='host') el.textContent=(1+netRemoteCount())+' orang dalam bilik ini (kamu HOS, kod '+net.code+')';
-  else if(net.mode==='guest') el.textContent=(1+netRemoteCount())+' orang dalam bilik ini (bilik '+net.code+')';
+  if(net.mode==='host') el.textContent=netTotalPlayers()+'/11 orang dalam bilik ini (kamu HOS, kod '+net.code+')';
+  else if(net.mode==='guest') el.textContent=netTotalPlayers()+'/11 orang dalam bilik ini (bilik '+net.code+')';
   else el.textContent='Solo';
+  updateRoomBanner();
+}
+/* KOD BILIK SENTIASA NAMPAK semasa bermain (hos & tetamu) — banner kekal di atas skrin */
+function updateRoomBanner(){
+  var rb=$('roomBanner'); if(!rb) return;
+  if(!netActive()||!net.code){ rb.classList.add('hidden'); return; }
+  rb.innerHTML = net.mode==='host'
+    ? '🏠 KOD BILIK: <b>'+net.code+'</b> &nbsp;•&nbsp; 👥 '+netTotalPlayers()+'/11 pemain &nbsp;•&nbsp; Tekan 📋 KOD untuk jemput rakan!'
+    : '🏠 KOD BILIK: <b>'+net.code+'</b> &nbsp;•&nbsp; 👥 '+netTotalPlayers()+'/11 pemain &nbsp;•&nbsp; Kamu tetamu dalam bilik ini';
+  rb.classList.remove('hidden');
+  var cb=$('codeCodeBig'); if(cb) cb.textContent=net.code;
+  var cc=$('codePanelCount'); if(cc) cc.textContent='👥 Pemain dalam bilik: '+netTotalPlayers()+'/11 (hos + sehingga 10 rakan)';
 }
 /* Label nama terapung untuk pemain online — ada penanda ● ONLINE supaya tidak dikelirukan dengan NPC simulasi */
 function makeOnlineLabel(text,colorCss){
@@ -1898,22 +2114,87 @@ function netHostBroadcastTotals(force){
 /* ---- Blok yang diterima dari pemain lain (usaha terbaik) ---- */
 function netApplyBlock(m){
   if(!m) return;
-  if(m.a==='place'){ if(!getBlock(m.x,m.y,m.z)) addBlock(m.x,m.y,m.z,m.type); }
-  else if(m.a==='break'){ var b=getBlock(m.x,m.y,m.z); if(b&&(!b.special||b.special==='ore'||b.special==='coal')) removeBlock(m.x,m.y,m.z); }
-  else if(m.a==='dig'){ farDig.set(m.x+','+m.z,m.top); rebuildChunk(Math.floor(m.x/16),Math.floor(m.z/16)); }
+  if(m.a==='place'){ if(!getBlock(m.x,m.y,m.z)){ addBlock(m.x,m.y,m.z,m.type); if(net.mode==='host') saveRecordPlace(m.x,m.y,m.z,m.type); /* hos simpan delta tetamu dalam simpanannya — dunia bilik hos kekal */ } }
+  else if(m.a==='break'){ var b=getBlock(m.x,m.y,m.z); if(b&&(!b.special||b.special==='ore'||b.special==='coal')){ if(net.mode==='host') saveRecordBreak(m.x,m.y,m.z); removeBlock(m.x,m.y,m.z); } }
+  else if(m.a==='dig'){ farDig.set(m.x+','+m.z,m.top); if(net.mode==='host') saveRecordDig(m.x,m.z,m.top); rebuildChunk(Math.floor(m.x/16),Math.floor(m.z/16)); }
+}
+/* ---- Hos: DAFTAR PEMAIN ikut NAMA (identiti = nama dinormalkan) ----
+   Nama sama seperti sebelumnya = orang yang sama: masyarakat dipaksa ikut
+   masyarakat asal nama itu, mata & kedudukan dipulihkan dari daftar, dan
+   sambungan lama dengan nama sama diganti (reconnect, bukan pemain berganda).
+   Daftar ini turut disimpan dalam simpanan localStorage hos. */
+function netHostRegistryInit(){
+  if(SAVE_CACHE&&SAVE_CACHE.registry) net.registry=SAVE_CACHE.registry;
+  /* Hos sendiri turut berdaftar supaya jumlah masyarakat konsisten */
+  if(myName) net.registry[normName(myName)]={name:myName,soc:mySociety,mata:mataBina,x:player.pos.x,y:player.pos.y,z:player.pos.z};
+}
+function netHostCheckIn(conn,data){
+  var pid=conn.peer;
+  var nk=data.nameKey||normName(data.name||'');
+  if(!nk) return data.soc;
+  /* Nama ini sedang online melalui sambungan LAIN? Gantikan (reconnect) */
+  for(var oid in net.remotes){
+    if(oid!==pid&&net.remotes[oid].nameKey===nk){
+      var oc=net.conns[oid];
+      if(oc){ try{ oc.send({t:'replaced',msg:'Sambungan kamu diganti — nama yang sama masuk semula dari sambungan baharu.'}); }catch(e){} try{ oc.close(); }catch(e){} delete net.conns[oid]; }
+      netRemoveRemote(oid,true);
+      netBroadcast({t:'leave',id:oid},pid);
+    }
+  }
+  var entry=net.registry[nk];
+  var isNewName=!entry;
+  if(isNewName){
+    /* Nama BAHARU: hormati had 10 rakan */
+    if(netRemoteCount()>=MAX_GUESTS){
+      try{ conn.send({t:'roomfull',msg:'Bilik penuh (10 rakan)'}); }catch(e){}
+      setTimeout(function(){ try{ conn.close(); }catch(e){} },600);
+      return null;
+    }
+    entry={name:data.name,soc:data.soc,mata:0};
+    net.registry[nk]=entry;
+  }
+  var forcedSoc=entry.soc;
+  if(data.soc&&data.soc!==forcedSoc){
+    try{ conn.send({t:'identity',soc:forcedSoc,note:'Nama ini masyarakat '+forcedSoc+' — ditukar ikut simpanan nama'}); }catch(e){}
+  }
+  /* Pulihkan mata & kedudukan peribadi dari daftar hos (sejauh yang ada) */
+  if(entry.mata||entry.x!==undefined){
+    try{ conn.send({t:'restore',soc:forcedSoc,mata:entry.mata||0,x:entry.x,y:entry.y,z:entry.z}); }catch(e){}
+  }
+  entry.name=data.name||entry.name;
+  entry.peerId=pid;
+  entry.lastSeen=Date.now();
+  return forcedSoc;
 }
 /* ---- Hos: terima data tetamu, agregat skor, siar semula kepada tetamu lain ---- */
 function netOnHostData(conn,data){
   if(!data||!data.t) return;
   var pid=conn.peer;
   if(data.t==='hello'||data.t==='state'){
-    netAddRemote(pid,data.name,data.soc,data.x,data.y,data.z,data.yaw,data.mata);
-    netBroadcast({t:'pstate',id:pid,name:data.name,soc:data.soc,x:data.x,y:data.y,z:data.z,yaw:data.yaw,mata:data.mata},pid);
+    var soc=data.soc;
+    if(data.t==='hello'||!net.remotes[pid]){
+      var checked=netHostCheckIn(conn,data);
+      if(checked===null) return; /* bilik penuh — mesej sudah dihantar */
+      soc=checked;
+    }
+    /* Kemas kini daftar pemain dengan keadaan terkini nama ini */
+    var nk2=data.nameKey||normName(data.name||'');
+    if(nk2&&net.registry[nk2]){
+      var en=net.registry[nk2];
+      if(typeof data.mata==='number') en.mata=Math.max(en.mata||0,data.mata);
+      if(typeof data.x==='number'){ en.x=data.x; en.y=data.y; en.z=data.z; }
+      en.lastSeen=Date.now();
+      scheduleSave();
+    }
+    var r=netAddRemote(pid,data.name,soc,data.x,data.y,data.z,data.yaw,data.mata);
+    if(r) r.nameKey=nk2;
+    netBroadcast({t:'pstate',id:pid,name:data.name,soc:soc,x:data.x,y:data.y,z:data.z,yaw:data.yaw,mata:data.mata},pid);
     netHostBroadcastTotals(false);
   }
   else if(data.t==='block'){ netApplyBlock(data); netBroadcast({t:'block',a:data.a,x:data.x,y:data.y,z:data.z,type:data.type,top:data.top},pid); }
 }
 function netAttachHost(){
+  netHostRegistryInit();
   net.peer.on('connection',function(conn){
     conn.on('open',function(){
       net.conns[conn.peer]=conn;
@@ -1956,12 +2237,50 @@ function netCreateRoom(onReady,onFail){
 /* ---- Tetamu: terima data dari hos ---- */
 function netOnGuestData(data){
   if(!data||!data.t) return;
-  if(data.t==='state'){ netAddRemote('HOST',data.name,data.soc,data.x,data.y,data.z,data.yaw,data.mata); }
-  else if(data.t==='pstate'){ if(!net.peer||data.id!==net.peer.id) netAddRemote(data.id,data.name,data.soc,data.x,data.y,data.z,data.yaw,data.mata); }
+  if(data.t==='state'){ var hr=netAddRemote('HOST',data.name,data.soc,data.x,data.y,data.z,data.yaw,data.mata); if(hr) hr.nameKey=data.nameKey||normName(data.name||''); }
+  else if(data.t==='pstate'){ if(!net.peer||data.id!==net.peer.id){ var pr=netAddRemote(data.id,data.name,data.soc,data.x,data.y,data.z,data.yaw,data.mata); if(pr) pr.nameKey=normName(data.name||''); } }
   else if(data.t==='totals'){ net.totals={MERAH:data.r,BIRU:data.b}; net.totalsKnown=true; updateRaceHUD(); }
   else if(data.t==='block'){ netApplyBlock(data); }
   else if(data.t==='leave'){ netRemoveRemote(data.id); }
   else if(data.t==='hostbye'){ netHostLeft(); }
+  else if(data.t==='roomfull'){ netRoomFull(data.msg||'Bilik penuh (10 rakan)'); }
+  else if(data.t==='identity'){
+    /* Hos paksa masyarakat ikut simpanan nama — nama sama = masyarakat asal */
+    if(data.soc&&(data.soc==='MERAH'||data.soc==='BIRU')&&data.soc!==mySociety){
+      mySociety=data.soc;
+      $('socRed').classList.toggle('sel',mySociety==='MERAH');
+      $('socBlue').classList.toggle('sel',mySociety==='BIRU');
+      $('hudName').textContent=(mySociety==='MERAH'?'🔴':'🔵')+' '+mySociety+' — '+myName;
+      updateRaceHUD(); scheduleSave();
+    }
+    toast('🪪 '+(data.note||('Nama ini masyarakat '+data.soc+' — ditukar ikut simpanan nama')));
+  }
+  else if(data.t==='restore'){
+    /* Hos pulihkan mata peribadi (dan masyarakat) untuk nama yang sama */
+    if(data.soc&&(data.soc==='MERAH'||data.soc==='BIRU')) mySociety=data.soc;
+    if(typeof data.mata==='number'&&data.mata>mataBina){ mataBina=data.mata; myLevel=levelFor(mataBina); }
+    if(typeof data.x==='number'&&typeof data.z==='number'){ player.pos.set(data.x,(typeof data.y==='number'?data.y:player.pos.y),data.z); player.vel.set(0,0,0); respawnPoint.copy(player.pos); }
+    $('hudName').textContent=(mySociety==='MERAH'?'🔴':'🔵')+' '+mySociety+' — '+myName;
+    updateRaceHUD(); scheduleSave();
+    toast('🪪 Hos kenal nama kamu — kamu disambung semula sebagai orang yang sama (Masyarakat '+mySociety+', Mata Bina dipulihkan: '+mataBina+').');
+  }
+  else if(data.t==='replaced'){
+    toast('🔁 '+(data.msg||'Sambungan diganti — nama yang sama masuk semula.'));
+  }
+}
+/* Bilik penuh: tetamu baharu terima mesej jelas & kembali ke skrin mula */
+function netRoomFull(msg){
+  net.fullMsg=msg;
+  for(var id in net.remotes) netRemoveRemote(id,true);
+  if(net.hostConn){ try{ net.hostConn.close(); }catch(e){} net.hostConn=null; }
+  if(net.peer){ try{ net.peer.destroy(); }catch(e){} net.peer=null; }
+  net.mode='solo'; net.code=''; net.totalsKnown=false;
+  started=false; timerRun=false;
+  $('roomBanner').classList.add('hidden');
+  $('hud').classList.add('hidden'); $('crosshair').classList.add('hidden'); $('hotbar').classList.add('hidden'); $('touchUI').classList.add('hidden'); $('minimapWrap').classList.add('hidden');
+  $('startScreen').classList.remove('hidden');
+  netShowError('🚪 '+msg+' — bilik hos sudah ada 10 rakan (11 pemain termasuk hos). Cuba lagi bila ada kekosongan, atau Main Solo.');
+  window.scrollTo(0,0);
 }
 function netHostLeft(){
   if(netHostGone) return; netHostGone=true;
@@ -1989,7 +2308,7 @@ function netJoinRoom(code,onReady,onFail){
     conn.on('open',function(){
       if(done) return; done=true; clearTimeout(to);
       net.mode='guest';
-      try{ conn.send({t:'hello',name:myName,soc:mySociety,mata:mataBina}); }catch(e){}
+      try{ conn.send({t:'hello',name:myName,nameKey:normName(myName),soc:mySociety,mata:mataBina,x:+player.pos.x.toFixed(2),y:+player.pos.y.toFixed(2),z:+player.pos.z.toFixed(2),yaw:+player.yaw.toFixed(3)}); }catch(e){}
       netUpdateOnlineHUD();
       onReady();
     });
@@ -2043,7 +2362,7 @@ function buildPeopleList(){
   if(netActive()){
     var head=document.createElement('div');
     head.style.cssText='grid-column:1/-1;font-weight:800;font-size:14.5px;color:#4a3512;line-height:1.45';
-    head.textContent='🌐 PEMAIN ONLINE DALAM BILIK '+(net.code||'')+' — '+(1+netRemoteCount())+' orang sekarang:';
+    head.textContent='🌐 PEMAIN ONLINE DALAM BILIK '+(net.code||'')+' — '+netTotalPlayers()+'/11 orang sekarang (hos + sehingga 10 rakan):';
     grid.appendChild(head);
     var me=document.createElement('button');
     me.type='button'; me.className='personBtn me';
@@ -2105,6 +2424,33 @@ $('btnPeopleClose').addEventListener('click',function(){
   if(!isTouch) requestLock();
 });
 $('btnPeopleClose').addEventListener('mousedown',function(e){ e.stopPropagation(); });
+
+/* ================= PANEL KOD BILIK (butang 📋 KOD dalam game) ================= */
+function openCodePanel(){
+  if(!started) return;
+  if(netActive()&&net.code){
+    $('codePanelSub').textContent = net.mode==='host' ? 'Kod untuk rakan join game kamu — nampak juga pada banner di atas skrin sepanjang kamu bermain:' : 'Kod bilik yang kamu sertai (bilik hos) — nampak juga pada banner di atas skrin:';
+    $('codeCodeBig').textContent=net.code;
+    $('codePanelCount').textContent='👥 Pemain dalam bilik: '+netTotalPlayers()+'/11 (hos + sehingga 10 rakan)';
+    $('codePanelSolo').textContent = net.mode==='host' ? 'Kamu mesti kekal buka game ini sebagai hos — kalau hos keluar, bilik tamat.' : 'Hos mesti kekal buka game — kalau hos keluar, bilik tamat.';
+  } else {
+    $('codePanelSub').textContent='Kamu sedang main SOLO — tiada kod bilik lagi:';
+    $('codeCodeBig').textContent='SOLO';
+    $('codePanelCount').textContent='Untuk jemput rakan: keluar ke skrin mula, pilih BUAT BILIK (HOS) — kamu akan dapat kod bilik 4 digit yang sentiasa nampak semasa bermain.';
+    $('codePanelSolo').textContent='Beri kod ini kepada rakan — rakan pilih SERTAI RAKAN dan masukkan kod ini.';
+  }
+  $('codePanel').classList.remove('hidden');
+  $('resumeOverlay').classList.add('hidden');
+  if(document.pointerLockElement) document.exitPointerLock();
+}
+$('btnCode').addEventListener('click',function(){ openCodePanel(); });
+$('btnCode').addEventListener('mousedown',function(e){ e.stopPropagation(); });
+$('btnCodeClose').addEventListener('click',function(){
+  $('codePanel').classList.add('hidden');
+  lockDismissed=true; updateResumeOverlay();
+  if(!isTouch) requestLock();
+});
+$('btnCodeClose').addEventListener('mousedown',function(e){ e.stopPropagation(); });
 
 /* ================= GELUNG UTAMA ================= */
 var clock=new THREE.Clock();
@@ -2180,12 +2526,15 @@ function animate(){
     // Minimap hidup — kemas kini kerap supaya kedudukan rakan sentiasa terkini
     mmTimer+=dt;
     if(mmTimer>=0.12){ mmTimer=0; drawMinimap(); }
+    // Simpanan berkala: kedudukan terakhir + semua kemajuan disimpan ke device setiap ~4 saat
+    saveTick+=dt;
+    if(saveTick>=4){ saveTick=0; saveNow(); }
     // syiling
     coins.forEach(function(c){
       if(c.userData.taken) return;
       c.rotation.z+=dt*3;
       var d=c.position.distanceTo(new THREE.Vector3(player.pos.x,player.pos.y+0.9,player.pos.z));
-      if(d<1.05){ c.userData.taken=true; scene.remove(c); coinCount++; score+=25; SFX.coin(); spawnParticles(c.position,0xFFC81F,8); toast('🪙 Syiling! ('+coinCount+'/'+TOTAL_COINS+') +25 mata'); updateHUD(); }
+      if(d<1.05){ c.userData.taken=true; scene.remove(c); coinCount++; score+=25; SFX.coin(); spawnParticles(c.position,0xFFC81F,8); toast('🪙 Syiling! ('+coinCount+'/'+TOTAL_COINS+') +25 mata'); updateHUD(); scheduleSave(); }
     });
     // checkpoint & penamat
     checkCooldown-=dt;
